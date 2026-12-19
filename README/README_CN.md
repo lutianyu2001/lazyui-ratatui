@@ -107,44 +107,42 @@
 [![kani](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Flutianyu2001%2Flazyui-ratatui%2Fbadges%2Fkani.json)](../audit/kani)
 [![fuzz](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Flutianyu2001%2Flazyui-ratatui%2Fbadges%2Ffuzz.json)](../audit/fuzz)
 
-这是项目维护者自己做的审计，不是第三方审计，也不保证这个 crate 没有 bug。它针对的是下面写明的提交里 `Cargo.lock` 记录的版本。
+本次审计由项目维护者完成，不属于第三方审计，也不保证本 crate 没有缺陷。审计覆盖下文所列提交中 `Cargo.lock` 里的版本。
 
-这个 crate 只画文本：不起进程，不开文件和 socket。所以审计要回答两个问题：能控制程序所画文本的人能用它做什么，以及尺寸到了终端不该有的值时会发生什么。
+本 crate 只绘制文本，不启动任何进程，也不打开任何文件或套接字。因此，本次审计关注两个问题：控制程序所绘制文本的人能用这些文本做什么，以及在终端本不该出现的尺寸下会发生什么。
 
-| 审计 | 做了什么 | 结果 |
+| 审计 | 工作内容 | 结果 |
 |---|---|---|
-| 威胁模型 | 来自他人的文本：终端转义序列、文字重排、超出窗口、超长文本；超出范围的尺寸和光标 | 发现并修复 7 个问题；遗留问题见下 |
-| `unsafe` 代码 | 本 crate 禁止使用；另有一项检查，确认每个含 `unsafe` 的文件和 C、C++、汇编文件都有对得上的评审 | 没有，所以这项检查无需评审即通过 |
-| 依赖 | 运行和构建时的 40 个 crate：用 cargo-deny 查来源、许可证和已知漏洞，用 cargo-vet 管审计记录 | 没有安全公告；全部 82 个里 27 个有他人的审计，55 个由维护者豁免 |
-| Miri | 在全部四个模块的 27 个单元测试里跑了 26 个，查未定义行为；剩下那个测超长文本，要跑几小时，跑通过一次 | 未发现 |
-| 模糊测试 | 4 个 target，本机每个一小时，每次发版时在 GitHub Actions 上每个四小时：文本宽度、输入框布局、画进 buffer 的输入框、画进 buffer 的窗口和箭头，并检查各自应画出的内容 | 每个一小时共约 7800 万次运行（2026-11-02），没有失败 |
-| Kani 证明 | 7 个布局算术的证明，对整数的每个取值成立，没有界限 | 7 个全部通过 |
-| 分支覆盖率 | 测试，全部四个模块 | 90 个分支走到 86 个；其余 4 个是测试自身断言失败的一侧 |
-| 评审 | 代码、威胁模型和审计工具本身都与编写分开评审，并在相同输入上对比了新旧代码 | 发现的问题已修复，或写入 SECURITY.md |
+| 威胁模型 | 来自他人的文本：终端转义序列、文字重排、文本超出窗口、超长文本；以及越界的尺寸和光标 | 发现并修复 7 个问题；剩余问题见下文 |
+| `unsafe` 代码 | 本 crate 禁止使用；检查每个包含 `unsafe`、C、C++ 或汇编代码的文件是否都有最新的审查 | 没有此类文件，因此检查通过，没有需要审查的内容 |
+| 依赖 | 运行时和构建时共 40 个 crate：使用 cargo-deny 检查来源、许可证和已知漏洞，使用 cargo-vet 检查审计记录 | 没有安全公告；全部 82 个 crate 中，27 个由他人审计，55 个由维护者豁免 |
+| Miri | 在全部四个模块的 27 个单元测试中，对 26 个检查是否存在未定义行为；剩下的一个测试针对超长文本，需运行数小时，曾通过一次 | 未发现 |
+| 模糊测试 | 4 个目标：文本宽度、输入框布局、绘制到缓冲区中的输入框、绘制到缓冲区中的窗口和箭头；每个目标在工作站上运行一小时，在每次发布时于 GitHub Actions 上运行四小时，并检查每个目标必须绘制的内容 | 每个目标在一小时内运行 7800 万次（2026-11-02），没有失败 |
+| Kani 证明 | 针对布局运算的 7 个证明，对整数的每个取值都成立，整数不设边界 | 7 个全部通过 |
+| 分支覆盖率 | 对全部四个模块运行测试 | 覆盖 90 个分支中的 86 个；其余 4 个是测试自身断言失败的一侧 |
+| 审查 | 代码、威胁模型和审计自身的工具均与编写工作分开审查，并在相同输入上对比新旧代码 | 发现的问题已修复，或已列在 SECURITY.md 中 |
 
-下面的证明都不限制整数的取值，取自 2026-11-02 在提交 `9470670` 上用 Kani 0.68.0 的运行：
+以下证明均不限制整数的取值范围，于 2026-11-02 在提交 `9470670` 上使用 Kani 0.68.0 运行：
 
 | 证明 | 成立的性质 | 耗时（秒） | 峰值内存（MiB） |
 |---|---|---|---|
-| `a_text_on_the_border_leaves_the_corners_alone` | 名称或注释正好占自身宽度，两侧各留一个 `─` 和边角 | <1 | 22 |
+| `a_text_on_the_border_leaves_the_corners_alone` | 名称或注释恰好占据自身宽度，两侧各保留一个 `─` 和一个边角 | <1 | 22 |
 | `an_arrow_stays_on_the_screen` | 箭头的每一行都在屏幕内 | <1 | 26 |
-| `an_arrow_joins_the_borders_of_both_windows` | 箭头从上窗口的下边框连到下窗口的上边框，不碰边角 | <1 | 46 |
-| `an_arrow_is_drawn_when_nothing_stops_it` | 两条边框都在屏幕内且不在边角时，箭头一定画出 | 1 | 43 |
-| `the_cursor_goes_on_the_field` | 无论列号是多少，光标都在输入框上 | <1 | 22 |
-| `a_scrolled_field_uses_its_cells_exactly` | 标记和文本的宽度之和正好等于输入框宽度 | <1 | 22 |
-| `a_scrolled_cursor_keeps_off_the_markers` | 滚动后的光标不会落在标记上，光标下的内容也放得下，不被右侧标记挡住 | 18 | 22 |
+| `an_arrow_joins_the_borders_of_both_windows` | 箭头从上方窗口的下边框延伸到下方窗口的上边框，并避开两者的边角 | <1 | 46 |
+| `an_arrow_is_drawn_when_nothing_stops_it` | 当两条边框都位于屏幕内并避开各自的边角时，箭头会被绘制 | 1 | 43 |
+| `the_cursor_goes_on_the_field` | 无论光标位于哪一列，它都在输入框内 | <1 | 22 |
+| `a_scrolled_field_uses_its_cells_exactly` | 标记和文本的宽度之和等于输入框宽度 | <1 | 22 |
+| `a_scrolled_cursor_keeps_off_the_markers` | 滚动后的光标绝不会落在标记上，且光标下方的内容在右侧标记之前放得下 | 18 | 22 |
 
-这些结果能说明什么、不能说明什么：
+这些结果能说明什么，不能说明什么：
 
-- Rust 排除了本 crate 里的内存错误，但不排除逻辑错误，后者要靠测试、模糊测试和证明。
-- 依赖里的 `unsafe` 代码不受本 crate 控制：数量写在 [SUPPLY_CHAIN.md](../SUPPLY_CHAIN.md) 里，安全性靠上游作者和已有的审计记录。Ratatui 本身在 55 个豁免之列，所以这里没有它的审计记录。
-- 模糊测试只是抽样，证明不了什么。Kani 证明只覆盖整数：文本要经过 Unicode 查找表，Kani 处理不了，所以文本方面没有任何证明。
-- `Field` 和 `Window` 会替换终端与 Ratatui 算法不同的文本，这样它就跑不出窗口。这一点只在 tmux 3.4 上测过：40 万条随机文本里，替换前有 140,589 条不一致，替换后没有。其他终端，以及程序用别的组件绘制、没经过 `text::sanitize` 的文本，不在覆盖范围内，见 [SECURITY.md](../SECURITY.md#known-remaining-risks)。
-- `FieldView::shown` 和 `take_width` 原样返回文本，包括控制字符；形近字符也按原样绘制。留给程序处理的完整清单见[SECURITY.md](../SECURITY.md#what-the-crate-leaves-to-the-program)。
+- Rust 排除了本 crate 中的内存错误，但不能排除逻辑错误，后者要靠测试、模糊测试和证明。
+- 依赖中的 `unsafe` 代码不在本 crate 的控制范围内。这些代码统计在 [SUPPLY_CHAIN.md](../SUPPLY_CHAIN.md) 中，其安全性取决于上游作者和记录在案的审计。Ratatui 本身就在 55 个获豁免的 crate 之列，因此这里没有它的审计记录。
+- 模糊测试只是对输入抽样，不能证明什么。这些证明只覆盖整数。文本要经过 Kani 无法处理的 Unicode 表，因此文本方面没有任何证明。
+- `Field` 和 `Window` 会替换那些终端与 Ratatui 测量结果不同的文本，使其无法离开所在窗口。这项测量只在 tmux 3.4 上进行。在 400,000 条随机文本中，替换前有 140,589 条不一致，替换后没有。其他终端，以及程序用其他组件绘制、未经 `text::sanitize` 处理的文本，不在覆盖范围内，详见 [SECURITY.md](../SECURITY.md#known-remaining-risks)。
+- `FieldView::shown` 和 `take_width` 会原样返回文本，包括控制字符。外观相似的文本也会按原样绘制。留给程序处理的完整清单见 [SECURITY.md](../SECURITY.md#what-the-crate-leaves-to-the-program)。
 
-每项审计的结果和代码一起提交在 `audit/<task>/` 里，运行方法见 SECURITY.md。本节开头的 badge 显示每项结果对 `main` 上
-现在的代码是否仍然有效（绿色）、已经过期（黄色）还是失败（红色）；标题下的 audit badge 是它们的汇总，旁边的 pins badge 显示固定的工具和 action 是否该升级了。每次发版时
-GitHub Actions 自动运行这些检查；Kani 和 Miri 只在耗时很短时一起运行，因为一处改动就可能让它们跑上几小时。审计过期不影响发版。
+每项检查的结果都与代码一起提交在 `audit/<task>/` 中，SECURITY.md 说明了如何运行这些检查。上方的徽章显示每项结果对 `main` 上的代码是仍然成立（绿色）、不再成立（黄色），还是失败（红色）；标题下的 audit 徽章汇总这些结果，它旁边的 pins 徽章显示某个固定版本的工具或 action 是否需要更新。GitHub Actions 会在每次发布时运行这些检查；Kani 和 Miri 在耗时较短时也在其中，因为一处改动就可能让它们运行数小时。过时的审计不会阻碍发布。
 
 ## 前置要求
 
@@ -243,9 +241,9 @@ use ratatui::widgets::Widget;
 let screen = Rect::new(0, 0, 40, 10);
 let mut buf = Buffer::empty(screen);
 let control = Rect::new(4, 2, 30, 1);
-// 在八格的正中，八格是最长的值的宽度。
+// In the middle of eight cells, the longest value's width.
 let choice = Choice::new("English").note("en").width(8);
-// 箭头连同旁边的空格接收点击。
+// The arrows take clicks, each with the space beside it.
 let (back, forward) = choice.arrows(control).expect("room for the arrows");
 assert_eq!((back.x, forward.x), (4, 14));
 choice.render(control, &mut buf);
