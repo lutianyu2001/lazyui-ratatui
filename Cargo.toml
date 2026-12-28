@@ -42,10 +42,10 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
 pedantic = { level = "deny", priority = -1 }
 unwrap_used = "deny"
 expect_used = "deny"
-# Overflowing u16 coordinates would panic in a debug build and draw in the wrong place in a
+# Overflowing `u16` coordinates would panic in a debug build and draw in the wrong place in a
 # release one, so arithmetic says how it handles overflow.
 arithmetic_side_effects = "deny"
-# #[must_use] on every builder method and getter is more noise than help here.
+# `#[must_use]` on every builder method and getter is more noise than help here.
 must_use_candidate = "allow"
 return_self_not_must_use = "allow"
 

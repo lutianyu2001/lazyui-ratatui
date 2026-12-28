@@ -15,7 +15,7 @@ libfuzzer-sys = "0.4.12"
 ratatui = { version = "0.30.2", default-features = false }
 unicode-segmentation = "1.13.3"
 
-# Not part of the main workspace (its Cargo.toml excludes this directory).
+# Not part of the main workspace (its `Cargo.toml` excludes this directory).
 [workspace]
 members = ["."]
 

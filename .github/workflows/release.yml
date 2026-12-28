@@ -1,5 +1,5 @@
-# The release of a Rust crate: pushing a version tag runs ci.yml, then checks the crate with cargo
-# publish --dry-run, publishes it to crates.io by trusted publishing (the environment crates-io),
+# The release of a Rust crate: pushing a version tag runs `ci.yml`, then checks the crate with `cargo
+# publish --dry-run`, publishes it to crates.io by trusted publishing (the environment `crates-io`),
 # and then creates the GitHub release. crates.io takes only versions after the first this way: the
 # first goes out by hand. This file holds all of the project's releasing; what is marked Per project
 # is this project's own. By hand, the same commands run in the same order with the token in cargo's
@@ -17,12 +17,12 @@ permissions:
 env:
   # Per project: the crate published to crates.io.
   CRATE: lazyui-ratatui
-  # Per project: true where .cargo/config.toml replaces crates.io with vendor/. cargo publish then
-  # needs --registry crates-io, and the network that net.offline turns off (cargo 1.99.1).
+  # Per project: true where `.cargo/config.toml` replaces crates.io with `vendor/`. `cargo publish` then
+  # needs `--registry crates-io`, and the network that `net.offline` turns off (cargo 1.99.1).
   VENDOR: false
 
 jobs:
-  # Whether the tag is a pre-release: one that ends in -alpha, -beta, -rc, -pre, -preview or -dev,
+  # Whether the tag is a pre-release: one that ends in `-alpha`, `-beta`, `-rc`, `-pre`, `-preview` or `-dev`,
   # with or without a number after it (v1.2.0-rc.1, v1.2.0-rc1; in a sidestream fork
   # v0.8.2-mod.2-rc.1, while v0.8.2-mod.2 is a release). A pre-release is built as a release is and gets a GitHub pre-release with its files,
   # to download and try: it goes to no registry or package repository, and starts no other workflow.
@@ -43,8 +43,8 @@ jobs:
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
           fi
 
-  # The project's ci.yml, its checks and tests: a release goes out only when they pass.
-  # ./ rather than $/, which actionlint 1.7.12 does not know yet.
+  # The project's `ci.yml`, its checks and tests: a release goes out only when they pass.
+  # `./` rather than `$/`, which actionlint 1.7.12 does not know yet.
   ci: # zizmor: ignore[self-repository]
     uses: ./.github/workflows/ci.yml
 
@@ -72,7 +72,7 @@ jobs:
             exit 1
           fi
 
-      # Per project: the command that fills vendor/, as the project's other jobs run it.
+      # Per project: the command that fills `vendor/`, as the project's other jobs run it.
       - name: Download the dependencies into vendor/
         if: env.VENDOR == 'true'
         run: cargo --config net.offline=false vendor --locked --versioned-dirs vendor
@@ -99,7 +99,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # Per project: as in the build job. Packaging reads vendor/ even without verifying (cargo
+      # Per project: as in the `build` job. Packaging reads `vendor/` even without verifying (cargo
       # 1.99.1, on rse); downloading runs no code.
       - name: Download the dependencies into vendor/
         if: env.VENDOR == 'true'
@@ -108,7 +108,7 @@ jobs:
       - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
         id: auth
 
-      # The build job's dry run built this package from the same tag and Cargo.lock, so this one
+      # The `build` job's dry run built this package from the same tag and `Cargo.lock`, so this one
       # only packages and uploads, and runs no build script with the token at hand.
       - name: Publish the crate
         env:
@@ -128,7 +128,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-      # Per project: only to start verify.yml below.
+      # Per project: only to start `verify.yml` below.
       actions: write
     steps:
       - name: Create the release
@@ -138,7 +138,7 @@ jobs:
           PRERELEASE: ${{ needs.kind.outputs.prerelease }}
         run: |
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --generate-notes --prerelease="$PRERELEASE"
-          # Per project: with the security audit's verify.yml, which a release made with this
+          # Per project: with the security audit's `verify.yml`, which a release made with this
           # token would not start on its own. A pre-release is not audited.
           if [ "$PRERELEASE" != true ]; then
             gh workflow run verify.yml -R "$GITHUB_REPOSITORY" --ref "$TAG"
