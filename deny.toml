@@ -1,4 +1,4 @@
-# The dependency part of the security audit (see `SECURITY.md`): `cargo xtask deny`.
+# The dependency part of the security audit (see SECURITY.md): `cargo xtask deny`.
 
 [advisories]
 unmaintained = "all"
