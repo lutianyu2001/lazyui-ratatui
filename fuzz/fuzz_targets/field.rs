@@ -45,7 +45,7 @@ fuzz_target!(|input: (AnyBuffer, AnyRect, bool, Vec<u16>, u16)| {
     }
     let first = drawn.x + u16::from(view.left);
     assert_drawn(&buf, first, y, &sanitize(view.shown));
-    // Past the text, and short of the `>`, the cells are as they were but for the style.
+    // Past the text, and short of the '>', the cells are as they were but for the style.
     let end = first + u16::try_from(width(view.shown)).expect("what fits in a row");
     for x in end..drawn.right() - u16::from(view.right) {
         assert_eq!(buf[(x, y)].symbol(), before[(x, y)].symbol(), "{s:?}: {view:?}");

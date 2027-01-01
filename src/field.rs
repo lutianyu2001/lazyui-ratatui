@@ -202,10 +202,10 @@ mod tests {
     #[test]
     fn narrow_fields_leave_out_markers_without_a_cell() {
         let text = "0123456789";
-        // At the end: `<` and the cursor's cell.
+        // At the end: '<' and the cursor's cell.
         let v = Field::view(text, 10, 2);
         assert_eq!((v.left, v.shown, v.right, v.cursor), (true, "", false, 1));
-        // In the middle: the cursor's cell and `>`.
+        // In the middle: the cursor's cell and '>'.
         let v = Field::view(text, 5, 2);
         assert_eq!((v.left, v.shown, v.right, v.cursor), (false, "5", true, 0));
         // One cell: the cursor's.

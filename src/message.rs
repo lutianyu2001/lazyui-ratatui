@@ -102,7 +102,7 @@ impl<'a> Message<'a> {
     /// The window's width on `screen`, borders included.
     fn outer_width(&self, screen: Rect) -> u16 {
         let longest = self.text.lines().map(width).max().unwrap_or(0);
-        // The text between the borders; the title with a `─` beside each corner too.
+        // The text between the borders; the title with a '─' beside each corner too.
         let needed = longest.saturating_add(2).max(match width(self.title) {
             0 => 0,
             title => title.saturating_add(4),

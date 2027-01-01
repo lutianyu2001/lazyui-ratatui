@@ -33,7 +33,7 @@ fn a_text_on_the_border_leaves_the_corners_alone() {
     if let Some((x, w)) = corner_place(area, width, side) {
         assert_eq!(usize::from(w), width);
         assert!(w > 0);
-        // A `─` and the corner on each side, the text at its end of the border.
+        // A '─' and the corner on each side, the text at its end of the border.
         assert!(x >= area.x + 2);
         assert!(x + w + 2 <= area.right());
         match side {
@@ -123,7 +123,7 @@ fn a_scrolled_cursor_keeps_off_the_markers() {
     let column = scrolled_cursor(before, s.left, skipped);
     assert!(left <= column && column < w - right);
     if under <= w {
-        // What is under the cursor fits, before any `>`.
+        // What is under the cursor fits, before any '>'.
         assert!(under <= w - right - column);
     }
 }
