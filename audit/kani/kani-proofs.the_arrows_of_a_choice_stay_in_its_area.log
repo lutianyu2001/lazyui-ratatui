@@ -1,7 +1,7 @@
 $ cargo kani --lib --harness proofs::the_arrows_of_a_choice_stay_in_its_area --exact -Z unstable-options --harness-timeout 1800s
 Kani Rust Verifier 0.68.0 (cargo plugin)
 CBMC 6.11.0
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
 warning: use of an unstable feature
  --> <crate attribute>:1:12
   |
@@ -23,34 +23,34 @@ Starting Bounded Model Checking
 aborting path on assume(false) at file ~/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1162 column 15 function std::option::Option::<u16>::map::<u16, {closure@src/choice.rs:120:34: 120:40}> thread 0
 aborting path on assume(false) at file ~/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1594 column 15 function std::result::Result::<u16, std::num::TryFromIntError>::unwrap_or thread 0
 aborting path on assume(false) at file src/proofs.rs line 191 column 1 function proofs::the_arrows_of_a_choice_stay_in_its_area thread 0
-Runtime Symex: 0.0295735s
+Runtime Symex: 0.022899s
 size of program expression: 1693 steps
 slicing removed 905 assignments
 Generated 88 VCC(s), 22 remaining after simplification
-Runtime Postprocess Equation: 0.000292388s
+Runtime Postprocess Equation: 0.000309745s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.00395467s
+Runtime Convert SSA: 0.00335164s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 7.844e-06s
+Runtime Post-process: 8.015e-06s
 Solving with CaDiCaL 3.0.0
 4225 variables, 9104 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.000359669s
-Runtime decision procedure: 0.00447562s
+Runtime Solver: 0.000286635s
+Runtime decision procedure: 0.00375213s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 4226 variables, 9105 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.00155661s
-Runtime decision procedure: 0.0016261s
+Runtime Solver: 0.0013254s
+Runtime decision procedure: 0.00140421s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 4227 variables, 9106 clauses
 SAT checker: instance is UNSATISFIABLE
-Runtime Solver: 0.195594s
-Runtime decision procedure: 0.195659s
+Runtime Solver: 0.16222s
+Runtime decision procedure: 0.162276s
 
 RESULTS:
 Check 1: proofs::the_arrows_of_a_choice_stay_in_its_area.unreachable.1
@@ -213,7 +213,7 @@ SUMMARY:
  ** 0 of 31 failed
 
 VERIFICATION:- SUCCESSFUL
-Verification Time: 0.34359446s
+Verification Time: 0.27740455s
 
 Manual Harness Summary:
 Complete - 1 successfully verified harnesses, 0 failures, 1 total.

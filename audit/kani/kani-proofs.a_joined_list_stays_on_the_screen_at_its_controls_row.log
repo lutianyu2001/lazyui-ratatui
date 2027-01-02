@@ -1,7 +1,7 @@
 $ cargo kani --lib --harness proofs::a_joined_list_stays_on_the_screen_at_its_controls_row --exact -Z unstable-options --harness-timeout 1800s
 Kani Rust Verifier 0.68.0 (cargo plugin)
 CBMC 6.11.0
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
 warning: use of an unstable feature
  --> <crate attribute>:1:12
   |
@@ -20,40 +20,40 @@ Removal of function pointers and virtual functions
 Generic Property Instrumentation
 Running with 16 object bits, 48 offset bits (user-specified)
 Starting Bounded Model Checking
-Runtime Symex: 0.0319035s
+Runtime Symex: 0.0248692s
 size of program expression: 1862 steps
 slicing removed 793 assignments
 Generated 170 VCC(s), 14 remaining after simplification
-Runtime Postprocess Equation: 0.000377778s
+Runtime Postprocess Equation: 0.000436604s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.00634971s
+Runtime Convert SSA: 0.0049664s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 5.51e-06s
+Runtime Post-process: 6.87e-06s
 Solving with CaDiCaL 3.0.0
 6463 variables, 17854 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.0213692s
-Runtime decision procedure: 0.0279965s
+Runtime Solver: 0.017565s
+Runtime decision procedure: 0.0227564s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 6464 variables, 17855 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.00848753s
-Runtime decision procedure: 0.00864735s
+Runtime Solver: 0.00703324s
+Runtime decision procedure: 0.00719199s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 6465 variables, 17856 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.0102185s
-Runtime decision procedure: 0.0103733s
+Runtime Solver: 0.00873857s
+Runtime decision procedure: 0.00889715s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 6466 variables, 17857 clauses
 SAT checker: instance is UNSATISFIABLE
-Runtime Solver: 0.754678s
-Runtime decision procedure: 0.754754s
+Runtime Solver: 0.643421s
+Runtime decision procedure: 0.643495s
 
 RESULTS:
 Check 1: ratatui::prelude::Rect::new.assertion.1
@@ -399,7 +399,7 @@ SUMMARY:
 
 
 VERIFICATION:- SUCCESSFUL
-Verification Time: 0.9472048s
+Verification Time: 0.7921758s
 
 Manual Harness Summary:
 Complete - 1 successfully verified harnesses, 0 failures, 1 total.

@@ -1,7 +1,7 @@
 # Rust as tokens, the rest as git blobs, own versions and unread metadata left out (2)
-4408eff3db9961c1a2cbdc28625bd3973635e831	.cargo/config.toml
+6981b9d892bbac9345abc7a5ffb1bd76d04e3f5e	.cargo/config.toml
 27d7b427ea8e727a3dac12a6507892d73108ca80	Cargo.lock
-66a087792ccf8e7b43fcb60d28fff2008a54ca6d	Cargo.toml
+e3dbfe3bcd0312583b12f4a734d081ab36b1f251	Cargo.toml
 3e1215be49a1c04c207c3c59811ce30dda253e7f	fuzz/Cargo.lock
 9a3a78b8f33aa4c3dbb3ac3835aff495059ed9c9	fuzz/Cargo.toml
 de60b0047514c4bb316b00da38d1c7fe55010ceb	fuzz/fuzz_targets/choice.rs
@@ -26,9 +26,9 @@ e06ef9767e1e6a9ceb0ab5f714ce17a44f2d0600	src/text.rs
 22bd80c9e88ee57654b5dcfa8af7087e3fc00d4c	src/window.rs
 e70cb2e218d0362a5ed3db22e8cc4cbc13051468	tests/no_panic.proptest-regressions
 48be9ab28e479051848dd392e0fe434f5b722502	tests/no_panic.rs
-3be71d21ba05f2ecf8060b30e9b2efdae1e67735	xtask/Cargo.toml
-f5e7771338b995fd205bb65d4431b97548b3a597	xtask/src/json.rs
-36d1c05f4ec34521bd78288ee04c6075eaea16c6	xtask/src/main.rs
-c1930b545baab252c81e949bf4b04144be5c14e9	xtask/src/run.rs
-f3582591b6eb91d04d721ed211687fae0818150b	xtask/src/tasks/geiger.rs
-f99282057651525184b0c6a36daf7467e28b8689	xtask/src/tasks/mod.rs
+f1ae785c0876563c41181f290480a1e7969e3815	xtask/Cargo.toml
+a6786d8d059405e9f94c4804203ca53b7eac782b	xtask/src/json.rs
+14be85e57221dc2653e5861a746b6cbef65a30ce	xtask/src/main.rs
+6c19c1cd0127dcf163aeef5434d6ccad4e9f5451	xtask/src/run.rs
+482d44981f3cf913374cf1499f62314c085be439	xtask/src/tasks/geiger.rs
+f4ce99acf397fb5d4fb952b5cf981c1440f00041	xtask/src/tasks/mod.rs

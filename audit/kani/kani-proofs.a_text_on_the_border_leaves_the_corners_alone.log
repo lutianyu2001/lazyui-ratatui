@@ -1,7 +1,7 @@
 $ cargo kani --lib --harness proofs::a_text_on_the_border_leaves_the_corners_alone --exact -Z unstable-options --harness-timeout 1800s
 Kani Rust Verifier 0.68.0 (cargo plugin)
 CBMC 6.11.0
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
 warning: use of an unstable feature
  --> <crate attribute>:1:12
   |
@@ -27,40 +27,40 @@ aborting path on assume(false) at file ~/.rustup/toolchains/nightly-2026-08-21-x
 aborting path on assume(false) at file ~/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2869 column 15 function <std::option::Option<u16> as std::ops::Try>::branch thread 0
 aborting path on assume(false) at file src/lib.rs line 0 column 0 function window::corner_place thread 0
 aborting path on assume(false) at file src/proofs.rs line 39 column 15 function proofs::a_text_on_the_border_leaves_the_corners_alone thread 0
-Runtime Symex: 0.0490677s
+Runtime Symex: 0.038922s
 size of program expression: 2688 steps
 slicing removed 1580 assignments
 Generated 100 VCC(s), 34 remaining after simplification
-Runtime Postprocess Equation: 0.000539769s
+Runtime Postprocess Equation: 0.000634941s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.00566004s
+Runtime Convert SSA: 0.00495623s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 7.741e-06s
+Runtime Post-process: 5.862e-06s
 Solving with CaDiCaL 3.0.0
 5654 variables, 13231 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.000339865s
-Runtime decision procedure: 0.00620929s
+Runtime Solver: 0.00034483s
+Runtime decision procedure: 0.00544727s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 5655 variables, 13232 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.00164302s
-Runtime decision procedure: 0.00172871s
+Runtime Solver: 0.00137772s
+Runtime decision procedure: 0.00145674s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 5656 variables, 13233 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.00506262s
-Runtime decision procedure: 0.00516835s
+Runtime Solver: 0.00425286s
+Runtime decision procedure: 0.00437008s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 5657 variables, 13234 clauses
 SAT checker: instance is UNSATISFIABLE
-Runtime Solver: 0.37531s
-Runtime decision procedure: 0.375382s
+Runtime Solver: 0.322068s
+Runtime decision procedure: 0.322139s
 
 RESULTS:
 Check 1: <std::option::Option<u16> as std::ops::Try>::branch.unreachable.1
@@ -323,7 +323,7 @@ SUMMARY:
  ** 0 of 51 failed
 
 VERIFICATION:- SUCCESSFUL
-Verification Time: 0.6300571s
+Verification Time: 0.52930564s
 
 Manual Harness Summary:
 Complete - 1 successfully verified harnesses, 0 failures, 1 total.

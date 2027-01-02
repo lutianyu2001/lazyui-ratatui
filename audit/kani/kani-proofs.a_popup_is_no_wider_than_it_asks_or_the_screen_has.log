@@ -1,7 +1,7 @@
 $ cargo kani --lib --harness proofs::a_popup_is_no_wider_than_it_asks_or_the_screen_has --exact -Z unstable-options --harness-timeout 1800s
 Kani Rust Verifier 0.68.0 (cargo plugin)
 CBMC 6.11.0
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
 warning: use of an unstable feature
  --> <crate attribute>:1:12
   |
@@ -20,40 +20,40 @@ Removal of function pointers and virtual functions
 Generic Property Instrumentation
 Running with 16 object bits, 48 offset bits (user-specified)
 Starting Bounded Model Checking
-Runtime Symex: 0.0116868s
+Runtime Symex: 0.0091657s
 size of program expression: 769 steps
 slicing removed 381 assignments
 Generated 50 VCC(s), 14 remaining after simplification
-Runtime Postprocess Equation: 0.000131839s
+Runtime Postprocess Equation: 0.00010006s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.00158625s
+Runtime Convert SSA: 0.000926383s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 1.3022e-05s
+Runtime Post-process: 6.818e-06s
 Solving with CaDiCaL 3.0.0
 1145 variables, 2437 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.00030987s
-Runtime decision procedure: 0.00201613s
+Runtime Solver: 0.000218075s
+Runtime decision procedure: 0.00121771s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 1146 variables, 2438 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.00589876s
-Runtime decision procedure: 0.00595823s
+Runtime Solver: 0.00496293s
+Runtime decision procedure: 0.00499833s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 1147 variables, 2439 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.00350958s
-Runtime decision procedure: 0.00357553s
+Runtime Solver: 0.00300008s
+Runtime decision procedure: 0.00303186s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 1148 variables, 2440 clauses
 SAT checker: instance is UNSATISFIABLE
-Runtime Solver: 0.0172451s
-Runtime decision procedure: 0.0172847s
+Runtime Solver: 0.0147714s
+Runtime decision procedure: 0.0147947s
 
 RESULTS:
 Check 1: proofs::a_popup_is_no_wider_than_it_asks_or_the_screen_has.assertion.1
@@ -161,7 +161,7 @@ SUMMARY:
  ** 0 of 20 failed
 
 VERIFICATION:- SUCCESSFUL
-Verification Time: 0.087869175s
+Verification Time: 0.066306904s
 
 Manual Harness Summary:
 Complete - 1 successfully verified harnesses, 0 failures, 1 total.

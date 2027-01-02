@@ -1,7 +1,7 @@
 $ cargo kani --lib --harness proofs::a_scrolled_field_uses_its_cells_exactly --exact -Z unstable-options --harness-timeout 1800s
 Kani Rust Verifier 0.68.0 (cargo plugin)
 CBMC 6.11.0
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
 warning: use of an unstable feature
  --> <crate attribute>:1:12
   |
@@ -20,28 +20,28 @@ Removal of function pointers and virtual functions
 Generic Property Instrumentation
 Running with 16 object bits, 48 offset bits (user-specified)
 Starting Bounded Model Checking
-Runtime Symex: 0.00787027s
+Runtime Symex: 0.00594317s
 size of program expression: 464 steps
 slicing removed 179 assignments
 Generated 6 VCC(s), 6 remaining after simplification
-Runtime Postprocess Equation: 8.474e-05s
+Runtime Postprocess Equation: 6.8356e-05s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.00231916s
+Runtime Convert SSA: 0.00204539s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 6.034e-06s
+Runtime Post-process: 6.187e-06s
 Solving with CaDiCaL 3.0.0
 3214 variables, 9898 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.000509766s
-Runtime decision procedure: 0.00293385s
+Runtime Solver: 0.000180637s
+Runtime decision procedure: 0.00230111s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 3215 variables, 9899 clauses
 SAT checker: instance is UNSATISFIABLE
-Runtime Solver: 0.0704427s
-Runtime decision procedure: 0.0704858s
+Runtime Solver: 0.0580794s
+Runtime decision procedure: 0.0581233s
 
 RESULTS:
 Check 1: proofs::a_scrolled_field_uses_its_cells_exactly.assertion.1
@@ -64,7 +64,7 @@ SUMMARY:
  ** 0 of 3 failed
 
 VERIFICATION:- SUCCESSFUL
-Verification Time: 0.11250208s
+Verification Time: 0.091807306s
 
 Manual Harness Summary:
 Complete - 1 successfully verified harnesses, 0 failures, 1 total.

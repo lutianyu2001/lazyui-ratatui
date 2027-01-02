@@ -1,6 +1,7 @@
 $ cargo kani --lib --harness proofs::the_windows_of_a_prompt_share_their_edges_on_the_screen --exact -Z unstable-options --harness-timeout 1800s
 Kani Rust Verifier 0.68.0 (cargo plugin)
 CBMC 6.11.0
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
 warning: use of an unstable feature
  --> <crate attribute>:1:12
   |
@@ -9,7 +10,6 @@ warning: use of an unstable feature
   |
   = note: requested on the command line with `--force-warn unstable-features`
 
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
 warning: Found the following unsupported constructs:
              - caller_location (1)
              - foreign function (1)
@@ -31,28 +31,28 @@ aborting path on assume(false) at file src/prompt.rs line 226 column 1 function 
 Unwinding loop _RNvNtCsheNjRQJfCZs_14lazyui_ratatui6proofs55the_windows_of_a_prompt_share_their_edges_on_the_screen.0 iteration 1 file src/proofs.rs line 254 column 5 function proofs::the_windows_of_a_prompt_share_their_edges_on_the_screen thread 0
 Unwinding loop _RNvNtCsheNjRQJfCZs_14lazyui_ratatui6proofs55the_windows_of_a_prompt_share_their_edges_on_the_screen.0 iteration 2 file src/proofs.rs line 254 column 5 function proofs::the_windows_of_a_prompt_share_their_edges_on_the_screen thread 0
 aborting path on assume(false) at file ~/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 633 column 5 function std::option::Option::<u16>::is_some thread 0
-Runtime Symex: 0.111304s
+Runtime Symex: 0.0898036s
 size of program expression: 4972 steps
 slicing removed 2408 assignments
 Generated 481 VCC(s), 40 remaining after simplification
-Runtime Postprocess Equation: 0.00137366s
+Runtime Postprocess Equation: 0.00159603s
 Passing problem to propositional reduction
 converting SSA
-Runtime Convert SSA: 0.0173959s
+Runtime Convert SSA: 0.0137807s
 Running propositional reduction
 Post-processing
-Runtime Post-process: 8.416e-06s
+Runtime Post-process: 5.395e-06s
 Solving with CaDiCaL 3.0.0
 20089 variables, 46093 clauses
 SAT checker: instance is SATISFIABLE
-Runtime Solver: 0.055708s
-Runtime decision procedure: 0.0737942s
+Runtime Solver: 0.0459581s
+Runtime decision procedure: 0.0602703s
 Running propositional reduction
 Solving with CaDiCaL 3.0.0
 20090 variables, 46094 clauses
 SAT checker: instance is UNSATISFIABLE
-Runtime Solver: 2.35703s
-Runtime decision procedure: 2.35721s
+Runtime Solver: 2.02585s
+Runtime decision procedure: 2.02602s
 
 RESULTS:
 Check 1: std::panic::Location::<'_>::caller.unsupported_construct.1
@@ -950,7 +950,7 @@ SUMMARY:
  ** 0 of 178 failed (1 unreachable)
 
 VERIFICATION:- SUCCESSFUL
-Verification Time: 2.778252s
+Verification Time: 2.361563s
 
 Manual Harness Summary:
 Complete - 1 successfully verified harnesses, 0 failures, 1 total.
